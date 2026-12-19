@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Babadata user account, wallet balance, hashed transaction PIN, and virtual account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "pinHash": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "pinSalt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "biometricEnabled": { "type": "boolean" },
+        "walletBalance": { "type": "number" },
+        "virtualAccountNumber": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "virtualBankName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "virtualAccountName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "referralCode": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "referralBonus": { "type": "number" },
+        "notifyTransactions": { "type": "boolean" },
+        "notifyPromos": { "type": "boolean" },
+        "lastCreditTxId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "phone",
+        "email",
+        "pinHash",
+        "pinSalt",
+        "biometricEnabled",
+        "walletBalance",
+        "virtualAccountNumber",
+        "virtualBankName",
+        "virtualAccountName",
+        "referralCode",
+        "referralBonus",
+        "notifyTransactions",
+        "notifyPromos",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Immutable-when-settled VTU purchase or wallet funding ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "minLength": 4, "maxLength": 48 },
+        "service": { "type": "string", "enum": ["airtime", "data", "cable", "electricity", "betting", "education", "wallet_fund"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "recipient": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "providerLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "network": { "type": "string", "maxLength": 20 },
+        "amount": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "fee": { "type": "number" },
+        "status": { "type": "string", "enum": ["success", "pending", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "balanceBefore": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "autoRefunded": { "type": "boolean" },
+        "refundReason": { "type": "string", "maxLength": 240 },
+        "token": { "type": "string", "maxLength": 64 },
+        "units": { "type": "string", "maxLength": 32 },
+        "eduPin": { "type": "string", "maxLength": 64 },
+        "eduSerial": { "type": "string", "maxLength": 64 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "paymentMethod": { "type": "string", "enum": ["Babadata Wallet", "Bank Transfer", "Card Checkout"] },
+        "issueReported": { "type": "boolean" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "reference",
+        "service",
+        "title",
+        "subtitle",
+        "recipient",
+        "providerLabel",
+        "amount",
+        "costPrice",
+        "fee",
+        "status",
+        "createdAt",
+        "balanceBefore",
+        "balanceAfter",
+        "paymentMethod"
+      ]
+    },
+    "BeneficiaryRecord": {
+      "title": "BeneficiaryRecord",
+      "description": "Saved frequent phone number, cable smartcard, or electricity meter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "type": { "type": "string", "enum": ["phone", "smartcard", "meter"] },
+        "value": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "provider": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "lastUsedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "label", "type", "value", "provider", "lastUsedAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "User transaction, security, or promotional notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "type": { "type": "string", "enum": ["transaction", "promo", "security"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" },
+        "txId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "userId", "title", "message", "type", "createdAt", "read"]
+    },
+    "DataPlanRecord": {
+      "title": "DataPlanRecord",
+      "description": "Customer-facing data plan catalog managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "network": { "type": "string", "enum": ["mtn", "airtel", "glo", "9mobile"] },
+        "category": { "type": "string", "enum": ["SME", "Gifting", "Corporate", "Daily", "Weekly", "Monthly"] },
+        "size": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "validity": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "sellingPrice": { "type": "number" },
+        "active": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "providerPlanId": { "type": "number" }
+      },
+      "required": ["id", "network", "category", "size", "validity", "sellingPrice", "active"]
+    },
+    "AdminPlanCostRecord": {
+      "title": "AdminPlanCostRecord",
+      "description": "Owner-only wholesale reseller cost price per data plan.",
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resellerPrice": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planId", "resellerPrice", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Admin role grant document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer issue report tied to a transaction reference.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "txId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reference": { "type": "string", "minLength": 4, "maxLength": 48 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "txId", "reference", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account, hashed PIN, virtual account, and wallet balance."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "User transaction ledger entries."
+    },
+    "/users/{userId}/beneficiaries/{benId}": {
+      "schema": { "$ref": "#/entities/BeneficiaryRecord" },
+      "description": "User saved beneficiaries."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationRecord" },
+      "description": "User notifications."
+    },
+    "/dataPlans/{planId}": {
+      "schema": { "$ref": "#/entities/DataPlanRecord" },
+      "description": "Publicly readable customer data plan catalog."
+    },
+    "/adminPlanCosts/{planId}": {
+      "schema": { "$ref": "#/entities/AdminPlanCostRecord" },
+      "description": "Owner-only wholesale reseller cost per data plan."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Admin role membership records."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support reports tied to transactions."
+    }
+  }
+}
